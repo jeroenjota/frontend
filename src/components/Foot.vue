@@ -13,7 +13,7 @@
             <li v-for="(friend, index) in friendsLinks" :key="index">
               <a
                 :href="friend.link"
-                class="transition hover:text-white"
+                class="flex items-center rounded-md transition hover:bg-sky-500"
                 target="_blank">
                 <img
                   class="inline h-12"
@@ -24,6 +24,8 @@
               </a>
             </li>
           </ul>
+          <div class="items-center rounded-md p-2 transition hover:bg-sky-500" >
+          <a href="https://tourist.com/p/6578?s=website" target="_blank" rel="noopener"><img src="https://badge.tourist.com/badge/6578.svg?variant=verified&theme=light&msg=discount&lang=en&v=2" height="36" alt="Tourist Friendly – up to 10% off with Tourist Card" style="border:0;height:36px;width:auto;max-width:none"></a></div>
         </div>
         <div
           class="w-full rounded-lg border border-gray-400 bg-white/60 px-4 py-4 shadow-2xl">
@@ -86,11 +88,11 @@ import { Icon } from "@iconify/vue";
 import { ref } from "vue";
 import { apiUrl, assetUrl } from "../api";
 const friendsLinks = ref([
-  {
-    name: "",
-    link: "https://www.tourist.com/p/6578",
-    logo: "logo.CXmepMON.svg",
-  },
+  // {
+  //   name: "",
+  //   link: "https://www.tourist.com/p/6578",
+  //   logo: "logo.CXmepMON.svg",
+  // },
   {
     name: "ToursByLocals",
     link: "https://www.toursbylocals.com/tour-guides/netherlands/amsterdam/guide-profile/jeroen-v-664d21fe96689af34335158a",
