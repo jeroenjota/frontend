@@ -2,7 +2,7 @@
   <header class="sticky top-0 z-50 transition-all duration-300">
     <section
       :class="[
-        'w-full',
+        'w-full mx-auto max-w-full px-4 sm:px-6 lg:px-8 transition-all duration-300',
         isScrolled
           ? 'bg-sky-800/70 backdrop-blur shadow-md py-2'
           : 'bg-sky-800/70 backdrop-blur py-4',
@@ -28,15 +28,37 @@
         <!-- Adress and phone -->
         <div class="hidden items-center justify-end gap-6 md:flex">
           <div class="font-garamond space-y-1 text-right text-sky-200">
-            <ul>
-              <li
-                v-for="item in adresItems"
-                :key="item.id"
-                class="flex items-center justify-end gap-2">
-                <Icon :icon="item.icon" class="h-5 w-5" />
-                <span>{{ item.value }}</span>
-              </li>
-            </ul>
+            <Transition name="fade" mode="out-in">
+              <ul v-if="!isScrolled">
+                <li
+                  v-for="item in adresItems"
+                  :key="item.id"
+                  class="flex items-center justify-end gap-2">
+                  <Icon :icon="item.icon" class="h-5 w-5" />
+                  <span>{{ item.value }}</span>
+                </li>
+              </ul>
+              <div v-else class="flex items-center justify-end gap-2">
+                <div>
+                  <a
+                    href="https://tourist.com/p/6578?s=website"
+                    target="_blank"
+                    rel="noopener"
+                    ><img
+                      src="https://badge.tourist.com/badge/6578.svg?variant=award&theme=light&msg=discount&lang=en&v=2"
+                      width="132"
+                      height="156"
+                      alt="Tourist Friendly – up to 10% off with Tourist Card"
+                      style="
+                        border: 0;
+                        width: 132px;
+                        max-width: 100%;
+                        height: auto;
+                      "
+                  /></a>
+                </div>
+              </div>
+            </Transition>
           </div>
           <div class="">
             <span
@@ -182,7 +204,7 @@ const adresItems = [
   { id: 3, type: "email", value: "info@jota.nl", icon: "mdi:email" },
 ];
 
-import { apiUrl,assetUrl } from "../api.js";
+import { apiUrl, assetUrl } from "../api.js";
 import { Icon } from "@iconify/vue";
 
 const backendOnline = ref({});

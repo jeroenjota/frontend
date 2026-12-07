@@ -9,7 +9,9 @@
           <h3 class="font-garamond mb-4 text-lg font-semibold sm:text-3xl">
             Friends
           </h3>
-          <ul class="space-y-2 text-xl sm:text-2xl">
+          
+          <div class="items-center rounded-md p-2 transition hover:bg-sky-500" >
+          <a href="https://tourist.com/p/6578?s=website" target="_blank" rel="noopener"><img src="https://badge.tourist.com/badge/6578.svg?variant=verified&theme=light&msg=discount&lang=en&v=2" height="36" alt="Tourist Friendly – up to 10% off with Tourist Card" style="border:0;height:36px;width:auto;max-width:none"></a></div>          <ul class="space-y-2 text-xl sm:text-2xl">
             <li v-for="(friend, index) in friendsLinks" :key="index">
               <a
                 :href="friend.link"
@@ -24,8 +26,7 @@
               </a>
             </li>
           </ul>
-          <div class="items-center rounded-md p-2 transition hover:bg-sky-500" >
-          <a href="https://tourist.com/p/6578?s=website" target="_blank" rel="noopener"><img src="https://badge.tourist.com/badge/6578.svg?variant=verified&theme=light&msg=discount&lang=en&v=2" height="36" alt="Tourist Friendly – up to 10% off with Tourist Card" style="border:0;height:36px;width:auto;max-width:none"></a></div>
+
         </div>
         <div
           class="w-full rounded-lg border border-gray-400 bg-white/60 px-4 py-4 shadow-2xl">
